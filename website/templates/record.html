@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% comment %} <h1>Customer Record:</h1> 
+
+
+ {{ customer_record.first_name }} {{ customer_record.last_name }}
+        <br>
+        {{ customer_record.email }} <br>
+        {{ customer_record.phone }} <br>
+        {{ customer_record.address }} <br>
+        {{ customer_record.city }} <br>
+        {{ customer_record.state }} <br>
+        {{ customer_record.zipcode }} <br>
+        {{ customer_record.created_at }} <br>
+        {{ customer_record.id }} 
+{% endcomment %}
+
+       <div class="container mt-4">
+  
+        <a href="{% url 'home' %}" class="btn btn-secondary mb-3"> Back to Customers </a>
+
+         <!-- Customer Header Card -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body d-flex align-item-center gap-4">
+
+                <!-- Avatar -->
+                <div style="
+                  width: 70px; height: 70px
+                  border-radius: 50% !important;
+                  background: #0d6efd;
+                  color: white;
+                  font-size: 28;
+                  font-weight: bold;
+                  align-items: center;
+                  justify-content: center;
+                  flex_shrink: 0;
+                ">
+                    {{ customer_record.first_name|first|upper}}
+                </div>
+
+                <!-- Name + Date-->
+                 <div>
+                    <h3 class="mb-1 fw-bold">{{ customer_record.first_name }} {{ customer_record.last_name }}</h3>
+                    <span class="text-muted" style="font-size: 14px;">Added: {{ customer_record.created_at|date:"d M Y" }} </span>
+                    <span class="badge bg-success ms-2">Active</span>
+                 </div>
+
+               <!-- Edit/Delete buttons -->
+                <div class="ms-auto d-flex gap-2">
+                    <a href="{% url 'update_record' customer_record.id %}" class="btn btn-primary btn-sm">Edit</a>
+                    <a href="{% url 'delete_record' customer_record.id %}" class="btn btn-danger btn-sm"
+                    onclick="return confirm('Are you sure?')">Delete</a>
+                </div>
+            </div>
+        </div>
+        <!-- Customer Detailed Car-->
+         <div class="card shadow-sm">
+            <div class="card-header fw-semibold" style="background-color: #f8f9fa;">Customer Details</div>
+         </div>
+         <div class="card-body">
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="text-muted" style="font-size:13px;">First Name</label>
+                    <p class="fw-semibold mb-0">{{ customer_record.first_name}}</p>
+                </div>
+                <div class="col-md-6">
+                    <label class="text-muted" style="font-size:13px;">Last Name</label>
+                    <p class="fw-semibold mb-0">{{ customer_record.last_name}}</p>
+                </div>
+                <div class="col-md-6">
+                    <label class="text-muted" style="font-size:13px;">Email</label>
+                    <p class="fw-semibold mb-0">{{ customer_record.email}}</p>
+                </div>
+                <div class="col-md-6">
+                    <label class="text-muted" style="font-size:13px;">Phone</label>
+                    <p class="fw-semibold mb-0">{{ customer_record.phone}}</p>
+                </div>
+                <div class="col-md-6">
+                    <label class="text-muted" style="font-size:13px;">Address</label>
+                    <p class="fw-semibold mb-0">{{ customer_record.address}}</p>
+                </div>
+                <div class="col-md-6">
+                    <label class="text-muted" style="font-size:13px;">City</label>
+                    <p class="fw-semibold mb-0">{{ customer_record.city}}</p>
+                </div>
+                <div class="col-md-6">
+                    <label class="text-muted" style="font-size:13px;">State</label>
+                    <p class="fw-semibold mb-0">{{ customer_record.state}}</p>
+                </div>
+                <div class="col-md-6">
+                    <label class="text-muted" style="font-size:13px;">Zipcode</label>
+                    <p class="fw-semibold mb-0">{{ customer_record.zipcode}}</p>
+                </div>
+            </div>
+         </div>
+
+        
+    </div> 
+
+
+{% endblock %}
